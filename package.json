@@ -1,0 +1,5 @@
+{ "name": "cinematicos-aircond", "private": true, "type": "module", "scripts": { "deploy": "wrangler deploy", "test": "node test/run.mjs" }, "devDependencies": { "wrangler": "^4" },
+  "cloudflare": { "bindings": {
+    "TUYA_ACCESS_ID": { "description": "Access ID / Client ID from the Overview page of your project on platform.tuya.com" },
+    "TUYA_ACCESS_SECRET": { "description": "Access Secret / Client Secret from the same page. It stays here and never reaches the tablet." },
+    "APP_KEY": { "description": "Make up a long password of 16 characters or more. Type the same one into CinematicOS." } } } }

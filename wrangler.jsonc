@@ -1,0 +1,1 @@
+{ "name": "cinematicos-aircond", "main": "src/worker.js", "compatibility_date": "2026-09-01", "workers_dev": true, "observability": { "enabled": false } }
