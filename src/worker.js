@@ -123,7 +123,9 @@ export function points(spec, model) {
   for (const s of read(model?.model).services ?? []) for (const f of s.properties ?? []) if (!all.has(f.code)) put({ code: f.code, name: f.name ?? "", ...shape(f.typeSpec?.type, f.typeSpec ?? {}), write: String(f.accessMode).includes("w"), via: "thing" });
   return [...all.values()];
 }
-const fits = (d, v) => d.kind === "bool" ? typeof v === "boolean" : d.kind === "enum" ? typeof v === "string" && d.range?.includes(v) : d.kind === "number" ? Number.isInteger(v) && v >= (d.min ?? -Infinity) && v <= (d.max ?? Infinity) : false;
+/** Functions of makers that pack several switches into two bytes, written as four hex digits. Any other value of an unknown kind stays refused. */
+const packed = (d, v) => d.kind === "other" && d.code === "boolCode" && typeof v === "string" && /^[0-9a-fA-F]{4}$/.test(v);
+const fits = (d, v) => packed(d, v) || (d.kind === "bool" ? typeof v === "boolean" : d.kind === "enum" ? typeof v === "string" && d.range?.includes(v) : d.kind === "number" ? Number.isInteger(v) && v >= (d.min ?? -Infinity) && v <= (d.max ?? Infinity) : false);
 
 // ---- The door for the tablet ----
 

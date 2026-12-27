@@ -11,6 +11,7 @@ ok("schema", code("temp_set").max === 310 && code("temp_set").scale === 1 && cod
 ok("state", j.online && j.state.temp_set === 220 && j.state.gentle_wind === false && j.confirms);
 [c, j] = await ask("/command/coway0001", { body: { commands: { temp_set: 180, gentle_wind: true } } }); await new Promise((r) => setTimeout(r, 5)); ok("command", c === 200 && S.state.temp_set === 180 && S.state.gentle_wind === true);
 for (const [k, v] of [["temp_set", 400], ["temp_set", "180"], ["mode", "hot"], ["nope", true], ["temp_current", 20], ["odd_thing", "x"], ["switch", 1]]) ok(`refuses ${k} ${v}`, (await ask("/command/coway0001", { body: { commands: { [k]: v } } }))[1].error === "refused");
+ok("packed switches", (await ask("/command/coway0001", { body: { commands: { boolCode: "0009" } } }))[0] === 200); for (const v of ["9", "00zz", 9, true, "00090"]) ok(`refuses boolCode ${v}`, (await ask("/command/coway0001", { body: { commands: { boolCode: v } } }))[1].error === "refused");
 ok("empty", (await ask("/command/coway0001", { body: {} }))[1].error === "refused");
 S.token = "T2"; S.calls.length = 0; ok("refused token is renewed", (await ask("/state/coway0001"))[0] === 200 && S.calls.some((x) => x.includes("token")));
 S.calls.length = 0; clock += 7300e3; await ask("/state/coway0001"); ok("old token is renewed before use", S.calls[0].includes("token"));
